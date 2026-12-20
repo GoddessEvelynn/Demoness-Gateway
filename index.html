@@ -92,8 +92,9 @@ body::after {
   to { transform: rotate(360deg); }
 }
 
-a, button {
+a, button, .mini-button {
   font: inherit;
+  cursor: none;
 }
 
 .cursor {
@@ -110,7 +111,7 @@ a, button {
   pointer-events: none;
   z-index: 9999;
   transform: translate(-50%, -50%);
-  will-change: transform, left, top;
+  will-change: transform;
 }
 
 .cursor::after {
@@ -143,98 +144,54 @@ a, button {
   }
 }
 
-
-.age-gate {
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(circle at 50% 30%, rgba(255,157,245,.18), transparent 28%),
-    radial-gradient(circle, #140020, #020003 80%);
-  display: grid;
-  place-items: center;
-  z-index: 40;
-  transition: opacity .7s ease, visibility .7s ease;
-}
-
-.age-gate.hidden {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.age-box {
-  width: min(540px, 92%);
-  text-align: center;
-  padding: 42px 28px;
-  border-radius: 32px;
-  background: rgba(20, 0, 35, 0.68);
-  border: 1px solid rgba(255, 157, 245, 0.3);
-  box-shadow:
-    0 0 44px rgba(168, 85, 247, 0.32),
-    inset 0 0 32px rgba(255, 157, 245, 0.05);
-  backdrop-filter: blur(16px);
-}
-
-.age-box h1 {
-  font-size: clamp(3.5rem, 13vw, 7rem);
-  font-family: Cinzel, serif;
-  line-height: 1;
-  text-shadow:
-    0 0 18px #ff9df5,
-    0 0 48px rgba(179,92,255,.7);
-}
-
-.age-box p {
-  color: var(--muted);
-  margin-top: 18px;
-  line-height: 1.7;
-  letter-spacing: .04em;
-}
-
-.age-buttons {
-  margin-top: 26px;
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.age-buttons button:nth-child(2) {
-  opacity: .75;
-}
-
 .gate {
   position: fixed;
   inset: 0;
   background:
     radial-gradient(circle at 50% 30%, rgba(179,92,255,.32), transparent 32%),
-    radial-gradient(circle, #1b0030, #020003 72%);
+    radial-gradient(circle, #1b0030, #020003 74%);
   display: grid;
   place-items: center;
-  z-index: 20;
-  transition: opacity .9s ease, visibility .9s ease;
+  z-index: 30;
+  transition: opacity .8s ease, visibility .8s ease;
 }
 
 .gate.hidden {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 
 .gate-box {
-  width: min(580px, 92%);
+  width: min(560px, 92%);
   text-align: center;
   padding: 42px 28px;
-  border: 1px solid rgba(255,157,245,.25);
+  border: 1px solid rgba(255,157,245,.28);
   border-radius: 34px;
-  background: rgba(10, 0, 18, .55);
+  background: rgba(14, 0, 24, .68);
   box-shadow:
-    0 0 55px rgba(179,92,255,.25),
-    inset 0 0 45px rgba(255,157,245,.04);
+    0 0 55px rgba(179,92,255,.28),
+    inset 0 0 45px rgba(255,157,245,.05);
   backdrop-filter: blur(16px);
+}
+
+.gate-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,157,245,.35);
+  background: rgba(255,157,245,.08);
+  color: var(--pink);
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
 }
 
 .gate h1 {
   font-family: Cinzel, serif;
-  font-size: clamp(2.8rem, 11vw, 6rem);
+  font-size: clamp(2.8rem, 11vw, 5.5rem);
   letter-spacing: .14em;
   text-shadow:
     0 0 18px rgba(255,157,245,.85),
@@ -243,9 +200,9 @@ a, button {
 
 .gate p {
   color: var(--muted);
-  margin: 18px 0 30px;
-  letter-spacing: .08em;
-  min-height: 1.5em;
+  margin: 16px 0 26px;
+  line-height: 1.65;
+  letter-spacing: .04em;
 }
 
 .gate-actions {
@@ -253,6 +210,10 @@ a, button {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
+}
+
+.gate-actions button:nth-child(2) {
+  opacity: .75;
 }
 
 button, .mini-button {
@@ -268,7 +229,6 @@ button, .mini-button {
   text-transform: uppercase;
   transition: .25s ease;
   box-shadow: 0 0 24px rgba(168,85,247,.22);
-  cursor: none;
 }
 
 button:hover, .mini-button:hover {
@@ -329,7 +289,6 @@ button:hover, .mini-button:hover {
   0%, 100% {
     transform: translateX(-50%) translateY(0);
   }
-
   50% {
     transform: translateX(-50%) translateY(-8px);
   }
@@ -508,6 +467,16 @@ h1, h2 {
   box-shadow: inset 0 0 20px rgba(255,255,255,.035);
 }
 
+.link.featured {
+  border-color: rgba(255,157,245,.75);
+  background:
+    radial-gradient(circle at top, rgba(255,157,245,.35), transparent 50%),
+    linear-gradient(135deg, rgba(255,61,129,.35), rgba(109,40,217,.65));
+  box-shadow:
+    0 0 22px rgba(255,157,245,.25),
+    inset 0 0 20px rgba(255,255,255,.06);
+}
+
 .link::after {
   content: "↗";
   margin-left: 8px;
@@ -541,7 +510,7 @@ h1, h2 {
   place-items: center;
   color: var(--muted);
   text-align: center;
-  padding: 15px;
+  padding: 10px;
   transition: .25s ease;
   overflow: hidden;
 }
@@ -556,7 +525,7 @@ h1, h2 {
   height: 100%;
   min-height: 225px;
   object-fit: cover;
-  border-radius: 24px;
+  border-radius: 20px;
   display: block;
 }
 
@@ -590,6 +559,10 @@ h1, h2 {
   font-size: .78rem;
 }
 
+.sound-toggle.is-hidden {
+  display: none;
+}
+
 footer {
   text-align: center;
   color: rgba(243,232,255,.48);
@@ -607,7 +580,7 @@ footer {
     display: none;
   }
 
-  button, .mini-button {
+  a, button, .mini-button {
     cursor: pointer;
   }
 
@@ -657,38 +630,23 @@ footer {
 <body>
 <div class="cursor" aria-hidden="true"></div>
 
-
-<section class="age-gate" id="ageGate" aria-labelledby="ageTitle">
-  <div class="age-box">
-    <h1 id="ageTitle">18+</h1>
-    <p>
-      This site is intended for adult audiences only.
-      Please confirm that you are 18 or older before entering.
-    </p>
-    <div class="age-buttons">
-      <button type="button" onclick="enterSite()">Yes, I am 18+</button>
-      <button type="button" onclick="leaveSite()">No</button>
-    </div>
-  </div>
-</section>
-
-<section class="gate" id="gate">
+<section class="gate" id="gate" aria-labelledby="gateTitle">
   <div class="gate-box">
-    <h1>EVELYNN</h1>
+    <span class="gate-badge">18+ Adult Domain</span>
+    <h1 id="gateTitle">EVELYNN</h1>
     <p id="gateLine">You found the gate.</p>
     <div class="gate-actions">
-      <button type="button" onclick="enterGarden()">Enter the Garden</button>
-      <button type="button" onclick="toggleAmbience()">Sound</button>
+      <button type="button" onclick="enterGarden()">I am 18+ — Enter</button>
+      <button type="button" onclick="leaveSite()">Leave</button>
     </div>
   </div>
 </section>
 
-<button class="sound-toggle" type="button" onclick="toggleAmbience()">Sound: Off</button>
+<button class="sound-toggle is-hidden" type="button" onclick="toggleAmbience()">Sound: Off</button>
 
 <main class="wrap">
   <section class="hero">
     <div class="hero-inner">
-      <!-- Change horns.png to your own file, like images/crown.png or images/halo.gif -->
       <div class="sigil" aria-hidden="true">
         <img class="sigil-top" src="horns.png" alt="">
         <span>✦</span>
@@ -715,15 +673,16 @@ footer {
     <div class="devotion-box" id="devotion">Devotion offered: 0</div>
   </section>
 
-  <section class="card">
+  <section class="card" id="tributes">
     <h2>Tributes</h2>
     <p>
-      A goddess accepts attention in many forms. Choose yours.
+      Silent offerings are preferred. Do not message expecting free attention or conversation.
     </p>
     <div class="grid">
+      <a class="link featured" href="https://throne.com/goddessevelynnkelly/collections/my-pc" target="_blank" rel="noopener noreferrer">Pink PC Build</a>
+      <a class="link" href="https://throne.com/goddessevelynnkelly" target="_blank" rel="noopener noreferrer">Full Throne</a>
       <a class="link" href="https://cash.app/%24EvelynnKelly" target="_blank" rel="noopener noreferrer">Cash App</a>
       <a class="link" href="https://www.paypal.com/biz/profile/screambean" target="_blank" rel="noopener noreferrer">PayPal</a>
-      <a class="link" href="https://throne.com/goddessevelynnkelly" target="_blank" rel="noopener noreferrer">Throne</a>
     </div>
   </section>
 
@@ -742,25 +701,20 @@ footer {
   <section class="card">
     <h2>Relics</h2>
     <p>
-      Place your favorite art, wallpapers, edits, or screenshots here.
+      Gaze at your own risk.
     </p>
     <div class="gallery">
-      <div class="frame"<br><img src="from-PixAI-1998435529789565490.png"></div>
-      <div class="frame"<br><img src="wallpaper2.png"></div>
-      <div class="frame"<br><img src="from-PixAI-2006011602090548928.png"></div>
-      <div class="frame"<br><img src="pixai-1940770273023134555.png"></div>
+      <div class="frame"><img src="from-PixAI-1998435529789565490.png" alt="Demoness Evelynn"></div>
+      <div class="frame"><img src="wallpaper2.png" alt="Demoness Evelynn"></div>
+      <div class="frame"><img src="from-PixAI-2006011602090548928.png" alt="Demoness Evelynn"></div>
+      <div class="frame"><img src="pixai-1940770273023134555.png" alt="Demoness Evelynn"></div>
     </div>
   </section>
 
   <footer>she sees you.</footer>
 </main>
 
-<!-- 
-  SOUND NOTE:
-  Put your own audio file in the same repo folder and name it ambience.mp3.
-  GitHub Pages will serve it reliably, unlike many hotlinked audio URLs.
--->
-<audio id="ambience" loop preload="auto">
+<audio id="ambience" loop preload="metadata">
   <source src="ambience.mp3" type="audio/mpeg">
 </audio>
 
@@ -773,32 +727,11 @@ const devotionEl = document.getElementById("devotion");
 const ambience = document.getElementById("ambience");
 const soundToggle = document.querySelector(".sound-toggle");
 
-const ageGate = document.getElementById("ageGate");
-
-function enterSite() {
-  localStorage.setItem("evelynnAgeVerified", "true");
-  ageGate.classList.add("hidden");
-}
-
-function leaveSite() {
-  window.close();
-
-  setTimeout(() => {
-    window.location.href = "https://www.google.com";
-  }, 120);
-}
-
-if (localStorage.getItem("evelynnAgeVerified") === "true") {
-  ageGate.classList.add("hidden");
-}
-
-
 const gateLines = [
-  "You found the gate.",
-  "You were meant to be here.",
-  "You took your time.",
-  "Curiosity suits you.",
-  "The garden noticed you first."
+  "You found the gate. Confirm you are 18+ to enter.",
+  "You were meant to be here. Adults only beyond this point.",
+  "Curiosity suits you. Confirm you are 18+ before stepping inside.",
+  "The garden noticed you first. 18+ only."
 ];
 
 const quotes = [
@@ -808,15 +741,27 @@ const quotes = [
   "“You may leave whenever you like. The thought will stay.”"
 ];
 
-gateLine.textContent = randomFrom(gateLines);
-document.getElementById("quote").textContent = randomFrom(quotes);
-
 function randomFrom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }
 
-function enterGarden() {
+gateLine.textContent = randomFrom(gateLines);
+document.getElementById("quote").textContent = randomFrom(quotes);
+
+if (localStorage.getItem("evelynnAgeVerified") === "true") {
   gate.classList.add("hidden");
+}
+
+function enterGarden() {
+  localStorage.setItem("evelynnAgeVerified", "true");
+  gate.classList.add("hidden");
+}
+
+function leaveSite() {
+  window.close();
+  setTimeout(() => {
+    window.location.href = "https://www.google.com";
+  }, 120);
 }
 
 let devotion = Number(localStorage.getItem("evelynnDevotion") || 0);
@@ -838,6 +783,9 @@ function obey() {
   statusLine.textContent = "Good choice.";
   addDevotion();
   burstWhispers(window.innerWidth / 2, window.innerHeight / 2, ["good", "closer", "noticed", "devotion"]);
+  setTimeout(() => {
+    document.getElementById("tributes").scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 450);
 }
 
 function leave() {
@@ -848,12 +796,16 @@ function leave() {
   burstWhispers(window.innerWidth / 2, window.innerHeight / 2, ["again", "soon", "remember", "garden"]);
 }
 
+/* Only show sound button if ambience.mp3 exists and loads */
+ambience.addEventListener("canplay", () => {
+  soundToggle.classList.remove("is-hidden");
+});
+
 let soundOn = false;
 
 function toggleAmbience() {
   if (!soundOn) {
     ambience.volume = 0.22;
-
     ambience.play()
       .then(() => {
         soundOn = true;
@@ -861,8 +813,7 @@ function toggleAmbience() {
       })
       .catch(() => {
         soundOn = false;
-        soundToggle.textContent = "Add ambience.mp3";
-        statusLine.textContent = "Sound needs an ambience.mp3 file in your repo.";
+        soundToggle.classList.add("is-hidden");
       });
   } else {
     ambience.pause();
